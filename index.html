@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的学习监控面板</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .subject {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .days-left {
+            text-align: center;
+            font-size: 24px;
+            color: #ff5722;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 专升本学习监控面板</h1>
+        
+        <div class="days-left">
+            距离考试还有 <span id="examDate">365</span> 天
+        </div>
+
+        <div class="subject">
+            <h3>英语</h3>
+            <p>进度：30%</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%"></div>
+            </div>
+        </div>
+
+        <div class="subject">
+            <h3>高等数学</h3>
+            <p>进度：15%</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 15%"></div>
+            </div>
+        </div>
+
+        <div class="subject">
+            <h3>计算机网络</h3>
+            <p>进度：50%</p>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 50%"></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #999;">
+            <p>Created by 你的名字 | 内蒙古机电职业技术学院</p>
+            <p>目标：25岁赚到第一个100万美元 💰</p>
+        </div>
+    </div>
+
+    <script>
+        // 计算距离2027年专升本考试的天数（假设是4月）
+        const examDate = new Date('2027-04-20');
+        const today = new Date();
+        const diffTime = examDate - today;
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById('examDate').textContent = diffDays;
+    </script>
+</body>
+</html>
